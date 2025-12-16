@@ -80,6 +80,14 @@ Monitoring scripts load datasets from `data/datasets/` using the prefix **`<data
 - Run anomaly detection + decentralized fault classification (specialized agents per fault type):
 `python multi_tool_agent/anomaly_agent_monitor.py --filename results_2 --dataset multi_fault --decentralized_classify_faults --use_stats`
 
+### Rule-based baseline (non-LLM)
+`multi_tool_agent/anomaly_agent_monitor.py` also includes a simple rule-based baseline for comparison:
+- **Anomaly detection**: `--rule_based_anomaly` (threshold-based checks calibrated from the normal-operation dataset)
+- **Fault classification**: `--rule_based_fault_classification` (simple domain-threshold rules for fault types)
+
+Example:
+`python multi_tool_agent/anomaly_agent_monitor.py --filename rb_0 --dataset multi_fault --rule_based_anomaly --rule_based_fault_classification`
+
 ### Multi-agent monitoring (parallel drift + per-fault detection)
 `multi_tool_agent/multi_agent_monitor.py` supports toggling inputs (raw data / stats / summaries) and a continuous learning mode. Example commands are in `run_exp.sh`.
 
