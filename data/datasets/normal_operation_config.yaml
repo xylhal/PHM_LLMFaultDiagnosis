@@ -1,0 +1,20 @@
+drifts: []
+faults: []
+sensor_noise:
+  flow_sensor: 0.0
+  power_sensor: 0.0
+  pressure_sensor: 0.0
+  temp_sensor: 0.0
+simulation:
+  duration_days: 10
+  output_prefix: data/datasets/normal_operation
+  sampling_interval_minutes: 60
+  seed: 46
+system:
+  ambient_temp_amplitude: 6.0
+  ambient_temp_mean: 28.0
+  cooling_capacity: 12.0
+  cop: 2.8
+  nominal_power: 4.0
+  target_temp: 21.0
+  thermal_mass: 0.7

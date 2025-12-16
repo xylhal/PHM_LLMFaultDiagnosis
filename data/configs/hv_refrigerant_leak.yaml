@@ -1,0 +1,30 @@
+# Refrigerant leak scenario
+simulation:
+  duration_days: 30
+  sampling_interval_minutes: 5
+  seed: 43
+  output_prefix: "refrigerant_leak"
+
+system:
+  ambient_temp_mean: 25.0
+  ambient_temp_amplitude: 5.0
+  target_temp: 22.0
+  thermal_mass: 0.8
+  cooling_capacity: 10.0
+  nominal_power: 3.5
+  cop: 3.0
+
+sensor_noise:
+  temp_sensor: 0.2
+  pressure_sensor: 0.05
+  power_sensor: 0.1
+  flow_sensor: 0.2
+
+faults:
+  - type: refrigerant_leak
+    start_day: 10
+    duration_days: 20
+    severity: 0.8
+    onset_pattern: linear
+
+drifts: [] 

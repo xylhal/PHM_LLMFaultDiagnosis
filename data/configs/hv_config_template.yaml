@@ -1,0 +1,100 @@
+# HVAC System Configuration
+
+# Simulation parameters
+simulation:
+  duration_days: 30                # Duration of simulation in days
+  sampling_interval_minutes: 5     # Time between sensor readings in minutes
+  seed: 42                         # Random seed for reproducibility
+  output_prefix: "hvac_simulation" # Prefix for output files
+
+# System parameters
+system:
+  ambient_temp_mean: 25.0          # Mean outdoor temperature (°C)
+  ambient_temp_amplitude: 5.0      # Daily temperature variation (°C)
+  target_temp: 22.0                # Target indoor temperature (°C)
+  thermal_mass: 0.8                # Building thermal mass factor (0-1)
+  cooling_capacity: 10.0           # Maximum cooling capacity (kW)
+  nominal_power: 3.5               # Nominal power consumption (kW)
+  cop: 3.0                         # Coefficient of performance
+
+# Sensor noise levels
+sensor_noise:
+  temp_sensor: 0.2                 # Temperature sensor noise (°C)
+  pressure_sensor: 0.05            # Pressure sensor noise (bar)
+  power_sensor: 0.1                # Power sensor noise (kW)
+  flow_sensor: 0.2                 # Flow sensor noise (L/s)
+
+# Available sensors:
+# - outdoor_temp: Outdoor ambient temperature (°C)
+# - indoor_temp: Indoor room temperature (°C)
+# - supply_air_temp: Temperature of air leaving the cooling coil (°C)
+# - return_air_temp: Temperature of air returning from the space (°C)
+# - suction_pressure: Refrigerant pressure at compressor inlet (bar)
+# - discharge_pressure: Refrigerant pressure at compressor outlet (bar)
+# - compressor_power: Power consumption of the compressor (kW)
+# - cooling_output: Cooling capacity being delivered (kW)
+# - airflow_rate: Rate of air movement through the system (L/s)
+
+# Fault scenarios
+# Available fault types:
+# - refrigerant_leak: Gradual loss of refrigerant
+#   Effects: Reduced cooling capacity, lower suction pressure, higher power consumption
+#
+# - compressor_failure: Degradation of compressor performance
+#   Effects: Reduced cooling output, abnormal pressure readings, reduced power consumption
+#
+# - blocked_filter: Restriction in airflow due to clogged filter
+#   Effects: Reduced airflow, increased temperature differential, increased power consumption
+#
+# Onset patterns:
+# - step: Sudden change (immediate fault)
+# - linear: Gradual linear increase in severity
+# - exponential: Severity increases exponentially over time
+
+faults:
+  - type: refrigerant_leak          # Type of fault
+    start_day: 10                   # Days from simulation start
+    duration_days: 10               # Duration in days (null for permanent)
+    severity: 0.8                   # Severity factor (0.0 to 1.0)
+    onset_pattern: linear           # How the fault develops over time
+
+# Sensor drift scenarios
+# Drift types:
+# - linear: Gradual linear increase/decrease in readings
+# - step: Sudden permanent offset
+# - random_walk: Unpredictable wandering of sensor values
+
+drifts:
+  - sensor_id: suction_pressure     # ID of the affected sensor
+    type: linear                    # Type of drift
+    magnitude: 0.5                  # Maximum drift magnitude (in sensor units)
+    start_day: 5                    # Days from simulation start
+    duration_days: 20               # Duration in days (null for permanent)
+
+# Example multi-fault scenario:
+# faults:
+#   - type: refrigerant_leak
+#     start_day: 5
+#     duration_days: 15
+#     severity: 0.6
+#     onset_pattern: linear
+#
+#   - type: blocked_filter
+#     start_day: 12
+#     duration_days: 10
+#     severity: 0.7
+#     onset_pattern: exponential
+#
+# Example multi-drift scenario:
+# drifts:
+#   - sensor_id: suction_pressure
+#     type: linear
+#     magnitude: 0.5
+#     start_day: 3
+#     duration_days: 20
+#
+#   - sensor_id: indoor_temp
+#     type: random_walk
+#     magnitude: 1.2
+#     start_day: 8
+#     duration_days: null 

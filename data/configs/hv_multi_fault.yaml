@@ -1,0 +1,70 @@
+# Complex scenario with multiple overlapping faults
+simulation:
+  duration_days: 10
+  sampling_interval_minutes: 60
+  seed: 46
+  output_prefix: "multi_fault"
+
+system:
+  ambient_temp_mean: 28.0  # Higher ambient temperature
+  ambient_temp_amplitude: 6.0
+  target_temp: 21.0
+  thermal_mass: 0.7
+  cooling_capacity: 12.0
+  nominal_power: 4.0
+  cop: 2.8
+
+sensor_noise:
+  temp_sensor: 0.0 
+  pressure_sensor: 0.0
+  power_sensor: 0.0
+  flow_sensor: 0.0
+
+faults:
+  # Blocked filter faults - occurring at different times
+  - type: blocked_filter
+    start_day: 1.5
+    duration_days: 1.2
+    severity: 2.0
+    onset_pattern: linear
+
+  - type: blocked_filter
+    start_day: 4.0
+    duration_days: 0.8
+    severity: 1.8
+    onset_pattern: linear
+
+  - type: blocked_filter
+    start_day: 7.5
+    duration_days: 1.5
+    severity: 2.2
+    onset_pattern: linear
+  
+  # Refrigerant leak faults - occurring at different times
+  - type: refrigerant_leak
+    start_day: 2.0
+    duration_days: 1.5
+    severity: 0.8
+    onset_pattern: exponential
+    
+  - type: refrigerant_leak
+    start_day: 5.5
+    duration_days: 1.0
+    severity: 0.6
+    onset_pattern: exponential
+    
+  # Compressor failures - occurring at different times
+  - type: compressor_failure
+    start_day: 3.0
+    duration_days: 0.5
+    severity: 0.7
+    onset_pattern: step
+
+  - type: compressor_failure
+    start_day: 6.5
+    duration_days: 0.8
+    severity: 0.9
+    onset_pattern: step
+
+# No drifts in this configuration
+drifts: []

@@ -1,0 +1,42 @@
+# Multiple sensor drift scenario
+simulation:
+  duration_days: 30
+  sampling_interval_minutes: 5
+  seed: 45
+  output_prefix: "sensor_drift"
+
+system:
+  ambient_temp_mean: 25.0
+  ambient_temp_amplitude: 5.0
+  target_temp: 22.0
+  thermal_mass: 0.8
+  cooling_capacity: 10.0
+  nominal_power: 3.5
+  cop: 3.0
+
+sensor_noise:
+  temp_sensor: 0.2
+  pressure_sensor: 0.05
+  power_sensor: 0.1
+  flow_sensor: 0.2
+
+faults: []
+
+drifts:
+  - sensor_id: suction_pressure
+    type: linear
+    magnitude: 0.5
+    start_day: 5
+    duration_days: 25
+  
+  - sensor_id: indoor_temp
+    type: random_walk
+    magnitude: 1.2
+    start_day: 10
+    duration_days: 20
+  
+  - sensor_id: discharge_pressure
+    type: step
+    magnitude: -0.8
+    start_day: 15
+    duration_days: null  # Permanent drift 

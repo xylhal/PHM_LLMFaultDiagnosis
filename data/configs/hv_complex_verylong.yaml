@@ -1,0 +1,212 @@
+# Complex scenario with multiple faults and drifts
+simulation:
+  duration_days: 10
+  sampling_interval_minutes: 60
+  seed: 46
+  output_prefix: "complex_verylong"
+
+system:
+  ambient_temp_mean: 28.0  # Higher ambient temperature
+  ambient_temp_amplitude: 6.0
+  target_temp: 21.0
+  thermal_mass: 0.7
+  cooling_capacity: 12.0
+  nominal_power: 4.0
+  cop: 2.8
+
+sensor_noise:
+  temp_sensor: 0.0 
+  pressure_sensor: 0.0
+  power_sensor: 0.0
+  flow_sensor: 0.0
+
+faults:
+  # Blocked filter faults - repeating every 3 days
+  - type: blocked_filter
+    start_day: 1
+    duration_days: 0.5
+    severity: 2
+    onset_pattern: linear
+
+  - type: blocked_filter
+    start_day: 3
+    duration_days: 0.5
+    severity: 2
+    onset_pattern: linear
+
+  - type: blocked_filter
+    start_day: 5
+    duration_days: 0.5
+    severity: 2
+    onset_pattern: linear
+    
+  - type: blocked_filter
+    start_day: 7
+    duration_days: 0.5
+    severity: 2
+    onset_pattern: linear
+  
+  # Refrigerant leak faults - repeating every 3 days
+  - type: refrigerant_leak
+    start_day: 1.0
+    duration_days: 0.6
+    severity: 0.7
+    onset_pattern: exponential
+    
+  - type: refrigerant_leak
+    start_day: 3
+    duration_days: 0.6
+    severity: 0.7
+    onset_pattern: exponential
+    
+  - type: refrigerant_leak
+    start_day: 5
+    duration_days: 0.6
+    severity: 0.7
+    onset_pattern: exponential
+    
+  - type: refrigerant_leak
+    start_day: 7
+    duration_days: 0.6
+    severity: 0.7
+    onset_pattern: exponential
+    
+  # No compressor failures in the original config
+  - type: compressor_failure
+    start_day: 0
+    duration_days: 0
+    severity: 0.0
+    onset_pattern: step
+
+drifts:
+  # Suction pressure drifts - repeating every 3 days
+  - sensor_id: suction_pressure
+    type: linear
+    magnitude: 2.4
+    start_day: 1.0
+    duration_days: 0.5
+
+  - sensor_id: suction_pressure
+    type: linear
+    magnitude: 2.4
+    start_day: 3.0
+    duration_days: 0.5
+
+  - sensor_id: suction_pressure
+    type: linear
+    magnitude: 2.4
+    start_day: 5.0
+    duration_days: 0.5
+    
+  - sensor_id: suction_pressure
+    type: linear
+    magnitude: 2.4
+    start_day: 7.0
+    duration_days: 0.5
+    
+  # Outdoor temperature drift - permanent step change
+  - sensor_id: outdoor_temp
+    type: step
+    magnitude: 4.0
+    start_day: 6
+    duration_days: 0.0
+  
+  # Indoor temperature drifts - repeating every 3 days
+  - sensor_id: indoor_temp
+    type: linear
+    magnitude: 3.5
+    start_day: 1
+    duration_days: 0.5
+    
+  - sensor_id: indoor_temp
+    type: linear
+    magnitude: 3.5
+    start_day: 3
+    duration_days: 0.5
+    
+  - sensor_id: indoor_temp
+    type: linear
+    magnitude: 3.5
+    start_day: 5
+    duration_days: 0.5
+    
+  - sensor_id: indoor_temp
+    type: linear
+    magnitude: 3.5
+    start_day: 7
+    duration_days: 0.5
+  
+  # Supply air temperature drifts - repeating every 3 days
+  - sensor_id: supply_air_temp
+    type: exponential
+    magnitude: 3.0
+    start_day: 1.0
+    duration_days: 0.6
+    
+  - sensor_id: supply_air_temp
+    type: exponential
+    magnitude: 3.0
+    start_day: 3.0
+    duration_days: 0.6
+    
+  - sensor_id: supply_air_temp
+    type: exponential
+    magnitude: 3.0
+    start_day: 5.0
+    duration_days: 0.6
+    
+  - sensor_id: supply_air_temp
+    type: exponential
+    magnitude: 3.0
+    start_day: 7.0
+    duration_days: 0.6
+
+  # Compressor power drifts - repeating every 3 days
+  - sensor_id: compressor_power
+    type: random_walk
+    magnitude: 2.0
+    start_day: 1.
+    duration_days: 0.5
+    
+  - sensor_id: compressor_power
+    type: random_walk
+    magnitude: 2.0
+    start_day: 3
+    duration_days: 0.5
+    
+  - sensor_id: compressor_power
+    type: random_walk
+    magnitude: 2.0
+    start_day: 5
+    duration_days: 0.5
+    
+  - sensor_id: compressor_power
+    type: random_walk
+    magnitude: 2.0
+    start_day: 7
+    duration_days: 0.5
+
+  # These sensors had no drifts in the original config
+  - sensor_id: return_air_temp
+    type: step
+    magnitude: 0.0
+    start_day: 0.0
+    duration_days: 0.0
+  
+  - sensor_id: discharge_pressure
+    type: sinusoidal
+    magnitude: 0.0
+    start_day: 0.0
+    duration_days: 0.0
+  
+  - sensor_id: cooling_output
+    type: exponential
+    magnitude: 0.0
+    start_day: 0.0
+    duration_days: 0.0
+  
+  - sensor_id: airflow_rate
+    type: random_walk
+    magnitude: 0.0
+    start_day: 0.0
+    duration_days: 0.0

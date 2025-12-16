@@ -1,0 +1,55 @@
+drifts: []
+faults:
+- duration_days: 1.2
+  onset_pattern: linear
+  severity: 2.0
+  start_day: 1.5
+  type: blocked_filter
+- duration_days: 0.8
+  onset_pattern: linear
+  severity: 1.8
+  start_day: 4.0
+  type: blocked_filter
+- duration_days: 1.5
+  onset_pattern: linear
+  severity: 2.2
+  start_day: 7.5
+  type: blocked_filter
+- duration_days: 1.5
+  onset_pattern: exponential
+  severity: 0.8
+  start_day: 2.0
+  type: refrigerant_leak
+- duration_days: 1.0
+  onset_pattern: exponential
+  severity: 0.6
+  start_day: 5.5
+  type: refrigerant_leak
+- duration_days: 0.5
+  onset_pattern: step
+  severity: 0.7
+  start_day: 3.0
+  type: compressor_failure
+- duration_days: 0.8
+  onset_pattern: step
+  severity: 0.9
+  start_day: 6.5
+  type: compressor_failure
+sensor_noise:
+  flow_sensor: 0.0
+  power_sensor: 0.0
+  pressure_sensor: 0.0
+  temp_sensor: 0.0
+simulation:
+  duration_days: 10
+  output_prefix: data/datasets/multi_fault
+  sampling_interval_minutes: 60
+  seed: 46
+system:
+  ambient_temp_amplitude: 6.0
+  ambient_temp_mean: 28.0
+  cooling_capacity: 12.0
+  cop: 2.8
+  nominal_power: 4.0
+  target_temp: 21.0
+  thermal_mass: 0.7

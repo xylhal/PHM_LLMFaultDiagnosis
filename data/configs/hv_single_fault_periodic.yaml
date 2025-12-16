@@ -1,0 +1,153 @@
+# Configuration for studying continuous learning with periodic faults
+# Multiple similar but not identical blocked filter patterns with pronounced effects
+simulation:
+  duration_days: 20
+  sampling_interval_minutes: 60
+  seed: 46
+  output_prefix: "single_fault_periodic"
+
+system:
+  ambient_temp_mean: 28.0
+  ambient_temp_amplitude: 6.0
+  target_temp: 21.0
+  thermal_mass: 0.7
+  cooling_capacity: 12.0
+  nominal_power: 4.0
+  cop: 2.8
+
+sensor_noise:
+  temp_sensor: 0.0 
+  pressure_sensor: 0.0
+  power_sensor: 0.0
+  flow_sensor: 0.0
+
+faults:
+  # First set of blocked filter patterns (days 0-3)
+  - type: blocked_filter
+    start_day: 0.5
+    duration_days: 0.3
+    severity: 1.8
+    onset_pattern: linear
+
+  - type: blocked_filter
+    start_day: 1.2
+    duration_days: 0.4
+    severity: 2.0
+    onset_pattern: linear
+
+  - type: blocked_filter
+    start_day: 2.0
+    duration_days: 0.3
+    severity: 1.9
+    onset_pattern: linear
+
+  # Second set of blocked filter patterns (days 3-6)
+  - type: blocked_filter
+    start_day: 3.5
+    duration_days: 0.35
+    severity: 2.1
+    onset_pattern: linear
+
+  - type: blocked_filter
+    start_day: 4.2
+    duration_days: 0.3
+    severity: 1.9
+    onset_pattern: linear
+
+  - type: blocked_filter
+    start_day: 5.0
+    duration_days: 0.4
+    severity: 2.0
+    onset_pattern: linear
+
+  # Third set of blocked filter patterns (days 6-9)
+  - type: blocked_filter
+    start_day: 6.5
+    duration_days: 0.3
+    severity: 2.0
+    onset_pattern: linear
+
+  - type: blocked_filter
+    start_day: 7.2
+    duration_days: 0.35
+    severity: 2.1
+    onset_pattern: linear
+
+  - type: blocked_filter
+    start_day: 8.0
+    duration_days: 0.3
+    severity: 1.9
+    onset_pattern: linear
+
+  # Fourth set of blocked filter patterns (days 9-12)
+  - type: blocked_filter
+    start_day: 9.5
+    duration_days: 0.3
+    severity: 1.8
+    onset_pattern: linear
+
+  - type: blocked_filter
+    start_day: 10.2
+    duration_days: 0.4
+    severity: 2.0
+    onset_pattern: linear
+
+  - type: blocked_filter
+    start_day: 11.0
+    duration_days: 0.3
+    severity: 1.9
+    onset_pattern: linear
+
+  # Fifth set of blocked filter patterns (days 12-15)
+  - type: blocked_filter
+    start_day: 12.5
+    duration_days: 0.35
+    severity: 2.1
+    onset_pattern: linear
+
+  - type: blocked_filter
+    start_day: 13.2
+    duration_days: 0.3
+    severity: 1.9
+    onset_pattern: linear
+
+  - type: blocked_filter
+    start_day: 14.0
+    duration_days: 0.4
+    severity: 2.0
+    onset_pattern: linear
+
+  # Sixth set of blocked filter patterns (days 15-18)
+  - type: blocked_filter
+    start_day: 15.5
+    duration_days: 0.3
+    severity: 2.0
+    onset_pattern: linear
+
+  - type: blocked_filter
+    start_day: 16.2
+    duration_days: 0.35
+    severity: 2.1
+    onset_pattern: linear
+
+  - type: blocked_filter
+    start_day: 17.0
+    duration_days: 0.3
+    severity: 1.9
+    onset_pattern: linear
+
+  # Final set of blocked filter patterns (days 18-20)
+  - type: blocked_filter
+    start_day: 18.5
+    duration_days: 0.3
+    severity: 1.8
+    onset_pattern: linear
+
+  - type: blocked_filter
+    start_day: 19.2
+    duration_days: 0.4
+    severity: 2.0
+    onset_pattern: linear
+
+# No drifts in this configuration
+drifts: [] 
